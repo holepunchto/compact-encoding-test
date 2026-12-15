@@ -16,3 +16,6 @@ A finding from a port running the corpus goes straight to a PR where `CODECS.md`
   - [ ] the 1.0.0 gate is met: every family has a passing run recorded under `test/agents/`
 - [ ] **Run the corpus against every implementation** `[ready-for-human]` - each port runs the corpus fixtures in a harness in its own language and declares the capabilities it does not support. (was #19)
 - [ ] **The example report in the contract drifts** `[ready-for-agent]` - the JSON block in CONFORMANCE.md is hand-maintained output of `npm run conformance -- --json`, so its version and counts go stale silently; a test could hold it to the real report. (review of #213)
+- [ ] **Trim the answers CODECS.md quotes** `[needs-triage]` - 65 of 233 answers appear verbatim in the document (`npm run quoted`), and a finish run that matches one proves transcription, not derivation; cutting them strengthens the finish test but changes the text a family's run certified, so each family needs a fresh run. (review of compact-encoding-swift#31)
+  - CODECS.md stays the normative document rather than the fixtures, so that a finish run still has something to derive from; simplifying it means cutting what drifts (#229) and, here, what duplicates an answer, not moving rules into fixtures.
+  - floats first: 23 of its 34 answers are quoted.
