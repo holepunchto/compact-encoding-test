@@ -56,7 +56,7 @@ Reference implementation: `compact-encoding` 3.7.0.
 
 - `bool-single-byte` - false is `00` and true is `01`, one byte either way.
 - `bool-rejects-empty-input` - a decoder rejects input with no byte.
-- `bool-only-one-is-true` (delegated) - a decoder reads `01` as true and every other byte as false; C reads any non-zero byte as true.
+- `bool-only-one-is-true` (delegated) - a decoder reads `01` as true and every other byte as false, so `02` and `ff` decode false.
 
 ## Buffers
 
